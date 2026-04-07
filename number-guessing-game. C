@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int number, guess, attempts, maxAttempts, choice, range;
+
+    srand(time(0));
+
+    do {
+        printf("\nSelect Difficulty Level:\n");
+        printf("1. Easy (1-50, 10 chances)\n");
+        printf("2. Medium (1-100, 7 chances)\n");
+        printf("3. Hard (1-200, 5 chances)\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            range = 50;
+            maxAttempts = 10;
+        } else if (choice == 2) {
+            range = 100;
+            maxAttempts = 7;
+        } else {
+            range = 200;
+            maxAttempts = 5;
+        }
+
+        number = rand() % range + 1;
+        attempts = 0;
+
+        printf("\nGuess a number between 1 and %d\n", range);
+
+        while (attempts < maxAttempts) {
+            printf("Attempt %d/%d: ", attempts + 1, maxAttempts);
+            scanf("%d", &guess);
+            attempts++;
+
+            if (guess > number) {
+                printf("Too high!\n");
+            } else if (guess < number) {
+                printf("Too low!\n");
+            } else {
+                printf("🎉 Correct! You guessed in %d attempts.\n", attempts);
+                break;
+            }
+        }
+
+        if (guess != number) {
+            printf("❌ You lost! The correct number was %d\n", number);
+        }
+
+        printf("\nDo you want to play again? (1 = Yes, 0 = No): ");
+        scanf("%d", &choice);
+
+    } while (choice == 1);
+
+    printf("Thanks for playing!\n");
+
+    return 0;
+}
